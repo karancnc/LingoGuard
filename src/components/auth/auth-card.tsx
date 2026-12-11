@@ -11,9 +11,11 @@ import { Input, Label } from "@/components/ui/input";
 export function AuthCard({
   mode,
   development,
+  unavailable = false,
 }: {
   mode: "login" | "signup" | "forgot" | "reset";
   development: boolean;
+  unavailable?: boolean;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -60,11 +62,12 @@ export function AuthCard({
       <div className="mt-8 rounded-3xl border border-border bg-white p-6 shadow-sm">
         <h1 className="font-serif text-3xl text-navy">{title}</h1>
         {development ? <p className="mt-3 rounded-xl bg-[#f7f8fc] px-3 py-2 text-sm leading-6 text-muted-foreground">Development auth is active because Supabase is not configured. Accounts stay in the local .data store and are not production authentication.</p> : null}
+        {unavailable ? <p className="mt-3 rounded-xl bg-[#f7f8fc] px-3 py-2 text-sm leading-6 text-muted-foreground">This live site cannot create or sign in to an account yet. Add the Supabase URL and anon key to the deployment. Local accounts are not used here.</p> : null}
         <form className="mt-6 space-y-4" onSubmit={onSubmit}>
           {mode === "signup" ? <Field name="fullName" label="Full name" autoComplete="name" /> : null}
           {mode !== "reset" ? <Field name="email" label="Email" type="email" autoComplete="email" /> : null}
           {mode !== "forgot" ? <Field name="password" label="Password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} /> : null}
-          <Button className="w-full" disabled={pending}>{pending ? "Please wait…" : action}</Button>
+          <Button className="w-full" disabled={pending || unavailable}>{pending ? "Please wait…" : action}</Button>
         </form>
         {resetUrl ? <p className="mt-4 break-all text-sm"><a className="text-accent underline" href={resetUrl}>{resetUrl}</a></p> : null}
         <div className="mt-4 space-y-2 text-sm text-muted-foreground">

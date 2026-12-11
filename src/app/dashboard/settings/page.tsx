@@ -1,9 +1,18 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { aiConfigured, authMode, devAuthAllowed, isSupabaseConfigured, supabaseServiceKey } from "@/lib/config";
 
 export const instant = false;
 
-export default async function SettingsPage() {
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<p className="p-8 text-sm">Loading…</p>}>
+      <SettingsContent />
+    </Suspense>
+  );
+}
+
+async function SettingsContent() {
   await connection();
   const rows = [
     ["Authentication", authMode() === "supabase" ? "Supabase Auth" : "Development store"],
