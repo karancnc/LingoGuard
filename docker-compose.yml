@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      SCAN_WORKER_MODE: external
+      APP_URL: http://localhost:3000
+    volumes:
+      - lingoguard-data:/app/.data
+
+  worker:
+    build: .
+    command: npm run worker
+    env_file:
+      - .env
+    environment:
+      SCAN_WORKER_MODE: external
+    volumes:
+      - lingoguard-data:/app/.data
+
+volumes:
+  lingoguard-data:

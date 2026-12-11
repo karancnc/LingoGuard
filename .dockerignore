@@ -1,0 +1,12 @@
+node_modules
+.next
+.data
+.data-e2e
+.git
+test-results
+playwright-report
+coverage
+.env
+.env.local
+*.md
+!README.md
